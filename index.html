@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anni My Sunflower 🌻</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Pyidaungsu', 'Padauk', sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #fff1f2 0%, #fef3c7 50%, #fde68a 100%);
+    padding: 18px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Music Button */
+  .music-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid #f59e0b;
+    color: #b45309;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+  }
+
+  /* Main Card */
+  .card {
+    width: 100%;
+    max-width: 400px;
+    min-height: 460px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 2.5px solid #fcd34d;
+    border-radius: 30px;
+    padding: 30px 22px;
+    text-align: center;
+    box-shadow: 0 18px 45px rgba(217, 119, 6, 0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+    animation: cardFadeIn 0.6s ease;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @keyframes cardFadeIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.94); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Animated Title */
+  .anni-title {
+    font-size: 23px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #e11d48, #d97706, #db2777);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.7;
+    margin-bottom: 14px;
+    animation: titleFloat 2.2s ease-in-out infinite;
+  }
+
+  @keyframes titleFloat {
+    0%, 100% { transform: scale(1) translateY(0); }
+    50% { transform: scale(1.05) translateY(-5px); }
+  }
+
+  .story-text {
+    color: #881337;
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 1.9;
+    margin-bottom: 18px;
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sub-text {
+    color: #9f1239;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  /* Buttons */
+  .btn {
+    width: 88%;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #f43f5e, #f59e0b);
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(244, 63, 94, 0.28);
+    transition: transform 0.2s;
+    margin-top: 10px;
+  }
+
+  .btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Lock / Password Section */
+  .lock-box {
+    width: 100%;
+    margin: 10px 0 15px;
+  }
+
+  .date-input {
+    width: 85%;
+    padding: 13px 16px;
+    border-radius: 18px;
+    border: 2px solid #fda4af;
+    background: #fff1f2;
+    text-align: center;
+    font-size: 17px;
+    font-weight: bold;
+    color: #881337;
+    outline: none;
+    letter-spacing: 1px;
+  }
+
+  .date-input:focus {
+    border-color: #e11d48;
+    background: #fff;
+  }
+
+  .sad-sticker {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 18px;
+    background: #fef2f2;
+    border: 1.5px dashed #fca5a5;
+    animation: shake 0.4s ease;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+
+  /* Animation Stage */
+  .stage {
+    width: 100%;
+    height: 210px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #fffbeb 0%, #ffe4e6 100%);
+    border: 1.5px solid #fed7aa;
+    margin: 8px 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sunset-stage {
+    background: linear-gradient(180deg, #fdba74 0%, #fb7185 55%, #881337 100%);
+  }
+
+  /* Scene 1: Hug & Kiss */
+  .boy-hug {
+    animation: moveRightHug 3.2s ease-in-out infinite;
+  }
+  .girl-hug {
+    animation: leanLeftHug 3.2s ease-in-out infinite;
+  }
+  .kiss-heart {
+    opacity: 0;
+    animation: popHeart 3.2s ease-in-out infinite;
+  }
+
+  @keyframes moveRightHug {
+    0%, 15% { transform: translateX(-28px); }
+    45%, 85% { transform: translateX(8px) rotate(4deg); }
+    100% { transform: translateX(-28px); }
+  }
+  @keyframes leanLeftHug {
+    0%, 15% { transform: translateX(15px); }
+    45%, 85% { transform: translateX(-4px) rotate(-4deg); }
+    100% { transform: translateX(15px); }
+  }
+  @keyframes popHeart {
+    0%, 40% { opacity: 0; transform: translateY(10px) scale(0.4); }
+    60%, 85% { opacity: 1; transform: translateY(-12px) scale(1.2); }
+    100% { opacity: 0; transform: translateY(-22px) scale(0.5); }
+  }
+
+  /* Scene 2: Heart Arrow */
+  .arrow-fly {
+    animation: shootArrow 2.4s ease-in-out infinite;
+  }
+  .girl-blush {
+    animation: happyJump 2.4s ease-in-out infinite;
+  }
+  @keyframes shootArrow {
+    0% { transform: translateX(-55px) scale(0.8); opacity: 0.3; }
+    65% { transform: translateX(35px) scale(1.1); opacity: 1; }
+    100% { transform: translateX(42px) scale(1.25); opacity: 0; }
+  }
+  @keyframes happyJump {
+    0%, 60% { transform: translateY(0); }
+    75% { transform: translateY(-10px) scale(1.05); }
+    100% { transform: translateY(0); }
+  }
+
+  /* Scene 3: Bouquet */
+  .bouquet-give {
+    animation: giveFlowers 2.6s ease-in-out infinite;
+    transform-origin: bottom left;
+  }
+  @keyframes giveFlowers {
+    0%, 100% { transform: rotate(-10deg) translateX(-6px); }
+    50% { transform: rotate(12deg) translateX(14px) scale(1.08); }
+  }
+
+  /* Scene 4: Piggyback Run */
+  .piggyback-run {
+    animation: runBounce 0.75s ease-in-out infinite alternate;
+  }
+  @keyframes runBounce {
+    0% { transform: translateX(-18px) translateY(0) rotate(-3deg); }
+    100% { transform: translateX(18px) translateY(-12px) rotate(4deg); }
+  }
+
+  /* Scene 5: Sunset Shoulder Lean */
+  .girl-head-lean {
+    transform-origin: 185px 135px;
+    animation: headLean 3.5s ease-in-out infinite;
+  }
+  @keyframes headLean {
+    0%, 20% { transform: rotate(0deg); }
+    50%, 85% { transform: rotate(-16deg) translateX(-6px); }
+    100% { transform: rotate(0deg); }
+  }
+
+  /* Final Sunflower */
+  .sunflower-wrap {
+    animation: swayFlower 3s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+  @keyframes swayFlower {
+    0%, 100% { transform: rotate(-5deg) scale(1); }
+    50% { transform: rotate(5deg) scale(1.06); }
+  }
+
+  .sunflower-title {
+    font-size: 26px;
+    font-weight: bold;
+    color: #b45309;
+    margin-top: 14px;
+    text-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
+    animation: titleFloat 2s ease-in-out infinite;
+  }
+
+  /* Progress Dots & Floating Petals */
+  .timer-bar {
+    width: 80%;
+    height: 6px;
+    background: #ffe4e6;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .timer-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f43f5e, #f59e0b);
+    transition: width 0.1s linear;
+  }
+
+  .floating {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    z-index: 5;
+    animation: floatUp 4s linear forwards;
+  }
+  @keyframes floatUp {
+    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🔇 Music Off</button>
+
+  <!-- ==========================================
+       PAGE 1: ANNI GREETING + HUG & KISS
+  =========================================== -->
+  <div class="card" id="page1">
+    <div class="anni-title">Happy 3 Years & 1 Month Anni ပါ 🌻</div>
+    <p class="sub-text" style="margin-bottom:6px;">29.10.2023 မှ ယနေ့တိုင် 💖</p>
+
+    <div class="stage">
+      <!-- Fair Boy & Tan/Brown Girl Hug & Kiss SVG -->
+      <svg width="280" height="190" viewBox="0 0 280 190">
+        <!-- Popping Kiss Heart -->
+        <g class="kiss-heart">
+          <text x="128" y="45" font-size="26">💋</text>
+          <text x="105" y="32" font-size="18">💗</text>
+          <text x="155" y="34" font-size="18">💕</text>
+        </g>
+
+        <!-- Fair-skinned Boy (Left) -->
+        <g class="boy-hug">
+          <!-- Body -->
+          <rect x="78" y="108" width="44" height="58" rx="18" fill="#60a5fa"/>
+          <!-- Head (Fair skin #FFE4D6) -->
+          <circle cx="100" cy="78" r="27" fill="#ffe4d6" stroke="#f3c6b1" stroke-width="2"/>
+          <!-- Hair -->
+          <path d="M73 74 C73 46, 127 46, 127 74 C120 60, 82 60, 73 74 Z" fill="#1f2937"/>
+          <!-- Happy Eyes & Smile -->
+          <path d="M90 78 Q94 73 98 78" stroke="#1f2937" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M106 78 Q110 73 114 78" stroke="#1f2937" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M97 88 Q103 94 109 88" stroke="#e11d48" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Hugging Arm -->
+          <path d="M115 120 Q145 118 158 128" stroke="#ffe4d6" stroke-width="11" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- Tan/Brown-skinned Girl (Right) -->
+        <g class="girl-hug">
+          <!-- Long Hair Back -->
+          <rect x="148" y="65" width="54" height="82" rx="25" fill="#291d18"/>
+          <!-- Dress -->
+          <path d="M153 110 L197 110 L205 168 L145 168 Z" fill="#fb7185"/>
+          <!-- Head (Tan/Brown skin #C6865A) -->
+          <circle cx="175" cy="80" r="25" fill="#c6865a" stroke="#a86b43" stroke-width="2"/>
+          <!-- Front Hair -->
+          <path d="M150 76 C152 50, 198 50, 200 76 C188 63, 162 63, 150 76 Z" fill="#291d18"/>
+          <!-- Blush & Shy Smile -->
+          <circle cx="163" cy="85" r="4" fill="#f43f5e" opacity="0.5"/>
+          <circle cx="187" cy="85" r="4" fill="#f43f5e" opacity="0.5"/>
+          <path d="M162 78 Q166 74 170 78" stroke="#291d18" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+          <path d="M179 78 Q183 74 187 78" stroke="#291d18" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+          <path d="M170 88 Q175 93 180 88" stroke="#881337" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <button class="btn" onclick="goToLock()">ဆက်သွားမယ် ➔</button>
+  </div>
+
+  <!-- ==========================================
+       PAGE 2: PASSWORD LOCK (29.10.2023)
+  =========================================== -->
+  <div class="card hidden" id="page2">
+    <div style="font-size: 48px; margin-bottom: 10px;">🔒</div>
+    <h2 style="color:#9f1239; font-size:20px; line-height:1.7; margin-bottom:10px;">
+      ဒီတိုင်းတော့ ဘယ်ရမလဲ<br>ကလေးမလေးရဲ့ 😝
+    </h2>
+    <p class="sub-text">စချစ်ခဲ့ကြတဲ့ anni date လေးထည့်ပါ</p>
+
+    <div class="lock-box">
+      <input type="text" id="passInput" class="date-input" placeholder="ဥပမာ - 01.01.2020">
+    </div>
+
+    <button class="btn" onclick="checkPassword()">ဖွင့်ကြည့်မယ် 🔑</button>
+
+    <!-- Sad Cartoon Sticker when wrong -->
+    <div id="sadBox" class="sad-sticker hidden">
+      <svg width="95" height="90" viewBox="0 0 100 95">
+        <circle cx="50" cy="48" r="34" fill="#fde68a" stroke="#f59e0b" stroke-width="3"/>
+        <!-- Sad Eyebrows -->
+        <path d="M30 38 L42 33" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+        <path d="M70 38 L58 33" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+        <!-- Teary Eyes -->
+        <circle cx="37" cy="46" r="4" fill="#78350f"/>
+        <circle cx="63" cy="46" r="4" fill="#78350f"/>
+        <path d="M35 52 Q32 64 36 68 Q40 64 37 52" fill="#38bdf8"/>
+        <path d="M63 52 Q60 64 64 68 Q68 64 65 52" fill="#38bdf8"/>
+        <!-- Sad Mouth -->
+        <path d="M38 68 Q50 58 62 68" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <p style="color:#be123c; font-size:14px; font-weight:bold; margin-top:4px;">
+        ဟင်... မှားနေတယ်လေ 🥺 ပြန်စဉ်းစားဦးနော်
+      </p>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       PAGE 3: 4 SEQUENTIAL ANIMATED SCENES
+  =========================================== -->
+  <div class="card hidden" id="page3">
+    <div class="story-text" id="storyLine"></div>
+
+    <!-- Scene 3.1: Shooting Heart Arrow -->
+    <div class="stage" id="scene1">
+      <svg width="290" height="195" viewBox="0 0 290 195">
+        <!-- Fair Boy with Bow -->
+        <rect x="38" y="108" width="40" height="58" rx="16" fill="#60a5fa"/>
+        <circle cx="58" cy="78" r="24" fill="#ffe4d6"/>
+        <path d="M34 74 C34 48, 82 48, 82 74 C72 62, 44 62, 34 74 Z" fill="#1f2937"/>
+        <circle cx="64" cy="77" r="2.5" fill="#1f2937"/>
+        <path d="M56 87 Q62 92 67 87" stroke="#e11d48" stroke-width="2.2" fill="none"/>
+        <!-- Bow -->
+        <path d="M84 62 Q105 95 84 128" stroke="#b45309" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <line x1="84" y1="62" x2="84" y2="128" stroke="#78350f" stroke-width="1.5"/>
+
+        <!-- Flying Heart Arrow -->
+        <g class="arrow-fly">
+          <line x1="95" y1="95" x2="145" y2="95" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="140" y="103" font-size="22">💘</text>
+        </g>
+
+        <!-- Tan Girl Receiving Love -->
+        <g class="girl-blush">
+          <rect x="206" y="65" width="48" height="78" rx="22" fill="#291d18"/>
+          <path d="M210 108 L250 108 L257 166 L203 166 Z" fill="#fb7185"/>
+          <circle cx="230" cy="79" r="23" fill="#c6865a"/>
+          <path d="M207 75 C210 50, 250 50, 253 75 C242 63, 218 63, 207 75 Z" fill="#291d18"/>
+          <circle cx="223" cy="78" r="2.5" fill="#291d18"/>
+          <circle cx="237" cy="78" r="2.5" fill="#291d18"/>
+          <circle cx="218" cy="84" r="4" fill="#f43f5e" opacity="0.6"/>
+          <circle cx="242" cy="84" r="4" fill="#f43f5e" opacity="0.6"/>
+          <path d="M225 87 Q230 92 235 87" stroke="#881337" stroke-width="2.2" fill="none"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Scene 3.2: Giving Flower Bouquet -->
+    <div class="stage hidden" id="scene2">
+      <svg width="290" height="195" viewBox="0 0 290 195">
+        <!-- Fair Boy -->
+        <rect x="52" y="108" width="42" height="58" rx="16" fill="#3b82f6"/>
+        <circle cx="73" cy="78" r="25" fill="#ffe4d6"/>
+        <path d="M48 74 C48 48, 98 48, 98 74 C88 62, 58 62, 48 74 Z" fill="#1f2937"/>
+        <circle cx="79" cy="77" r="2.5" fill="#1f2937"/>
+        <path d="M70 87 Q77 93 83 87" stroke="#e11d48" stroke-width="2.3" fill="none"/>
+
+        <!-- Animated Bouquet -->
+        <g class="bouquet-give">
+          <polygon points="118,125 138,125 128,155" fill="#fde047" stroke="#eab308" stroke-width="2"/>
+          <text x="108" y="122" font-size="34">💐</text>
+        </g>
+
+        <!-- Tan Girl -->
+        <rect x="184" y="65" width="50" height="80" rx="22" fill="#291d18"/>
+        <path d="M188 108 L230 108 L237 166 L181 166 Z" fill="#f472b6"/>
+        <circle cx="209" cy="79" r="24" fill="#c6865a"/>
+        <path d="M185 75 C188 50, 230 50, 233 75 C222 63, 196 63, 185 75 Z" fill="#291d18"/>
+        <path d="M198 78 Q202 74 206 78" stroke="#291d18" stroke-width="2.2" fill="none"/>
+        <path d="M212 78 Q216 74 220 78" stroke="#291d18" stroke-width="2.2" fill="none"/>
+        <path d="M204 88 Q209 94 214 88" stroke="#881337" stroke-width="2.3" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- Scene 3.3: Piggyback Run -->
+    <div class="stage hidden" id="scene3">
+      <svg width="290" height="195" viewBox="0 0 290 195">
+        <!-- Ground Clouds -->
+        <text x="35" y="172" font-size="20" opacity="0.5">💨</text>
+        <text x="225" y="172" font-size="20" opacity="0.5">🌸</text>
+
+        <g class="piggyback-run">
+          <!-- Tan Girl on Back -->
+          <rect x="92" y="48" width="44" height="65" rx="20" fill="#291d18"/>
+          <circle cx="114" cy="60" r="21" fill="#c6865a"/>
+          <path d="M93 56 C96 36, 132 36, 135 56 C125 46, 103 46, 93 56 Z" fill="#291d18"/>
+          <path d="M106 59 Q110 55 114 59" stroke="#291d18" stroke-width="2" fill="none"/>
+          <path d="M118 59 Q122 55 126 59" stroke="#291d18" stroke-width="2" fill="none"/>
+          <path d="M112 67 Q117 72 122 67" stroke="#881337" stroke-width="2" fill="none"/>
+          <!-- Girl's Arms around Boy's Neck -->
+          <path d="M125 82 Q145 88 152 98" stroke="#c6865a" stroke-width="9" stroke-linecap="round" fill="none"/>
+
+          <!-- Fair Boy Carrying & Running -->
+          <rect x="122" y="96" width="46" height="54" rx="18" fill="#60a5fa" transform="rotate(12 145 120)"/>
+          <circle cx="156" cy="76" r="23" fill="#ffe4d6"/>
+          <path d="M133 72 C135 48, 177 48, 179 72 C169 60, 143 60, 133 72 Z" fill="#1f2937"/>
+          <circle cx="163" cy="75" r="2.5" fill="#1f2937"/>
+          <path d="M155 84 Q162 90 168 84" stroke="#e11d48" stroke-width="2.3" fill="none"/>
+          <!-- Running Legs -->
+          <line x1="132" y1="145" x2="115" y2="170" stroke="#1e3a8a" stroke-width="9" stroke-linecap="round"/>
+          <line x1="154" y1="145" x2="175" y2="168" stroke="#1e3a8a" stroke-width="9" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Scene 3.4: Sunset Shoulder Lean -->
+    <div class="stage sunset-stage hidden" id="scene4">
+      <svg width="290" height="195" viewBox="0 0 290 195">
+        <!-- Setting Sun -->
+        <circle cx="145" cy="95" r="42" fill="#fef08a" opacity="0.9"/>
+        <!-- Hills / Horizon -->
+        <path d="M0 145 Q145 125 290 145 L290 195 L0 195 Z" fill="#4c0519"/>
+
+        <!-- Sitting Fair Boy (Left) -->
+        <rect x="102" y="118" width="38" height="52" rx="15" fill="#93c5fd"/>
+        <circle cx="121" cy="94" r="21" fill="#ffe4d6"/>
+        <path d="M100 90 C102 68, 140 68, 142 90 C132 78, 110 78, 100 90 Z" fill="#1f2937"/>
+
+        <!-- Sitting Tan Girl (Right) Leaning Head on Boy's Shoulder -->
+        <rect x="148" y="122" width="36" height="48" rx="15" fill="#fda4af"/>
+        <g class="girl-head-lean">
+          <rect x="144" y="82" width="44" height="65" rx="20" fill="#291d18"/>
+          <circle cx="166" cy="98" r="20" fill="#c6865a"/>
+          <path d="M146 94 C148 74, 184 74, 186 94 C176 82, 156 82, 146 94 Z" fill="#291d18"/>
+        </g>
+        <text x="135" y="55" font-size="20">✨</text>
+      </svg>
+    </div>
+
+    <div class="timer-bar">
+      <div class="timer-fill" id="timerFill"></div>
+    </div>
+    <p style="font-size:12px; color:#be123c; margin-top:8px;" id="stepIndicator">1 / 4</p>
+  </div>
+
+  <!-- ==========================================
+       PAGE 4: FINAL SUNFLOWER ENDING
+  =========================================== -->
+  <div class="card hidden" id="page4">
+    <div class="sunflower-wrap">
+      <svg width="210" height="220" viewBox="0 0 210 220">
+        <!-- Stem & Leaves -->
+        <path d="M105 115 Q102 165 105 212" stroke="#16a34a" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M104 162 Q70 148 64 168 Q84 180 104 168 Z" fill="#22c55e"/>
+        <path d="M105 152 Q140 138 146 158 Q126 170 105 158 Z" fill="#22c55e"/>
+
+        <!-- Sunflower Petals -->
+        <g transform="translate(105, 92)">
+          <ellipse cx="0" cy="-52" rx="12" ry="26" fill="#facc15" stroke="#eab308" stroke-width="1.5"/>
+          <ellipse cx="0" cy="52" rx="12" ry="26" fill="#facc15" stroke="#eab308" stroke-width="1.5"/>
+          <ellipse cx="-52" cy="0" rx="26" ry="12" fill="#facc15" stroke="#eab308" stroke-width="1.5"/>
+          <ellipse cx="52" cy="0" rx="26" ry="12" fill="#facc15" stroke="#eab308" stroke-width="1.5"/>
+
+          <ellipse cx="-37" cy="-37" rx="12" ry="26" transform="rotate(-45 -37 -37)" fill="#fde047" stroke="#eab308" stroke-width="1.5"/>
+          <ellipse cx="37" cy="-37" rx="12" ry="26" transform="rotate(45 37 -37)" fill="#fde047" stroke="#eab308" stroke-width="1.5"/>
+          <ellipse cx="-37" cy="37" rx="12" ry="26" transform="rotate(45 -37 37)" fill="#fde047" stroke="#eab308" stroke-width="1.5"/>
+          <ellipse cx="37" cy="37" rx="12" ry="26" transform="rotate(-45 37 37)" fill="#fde047" stroke="#eab308" stroke-width="1.5"/>
+
+          <!-- Center Seeds with Cute Smile -->
+          <circle cx="0" cy="0" r="32" fill="#78350f" stroke="#451a03" stroke-width="3"/>
+          <circle cx="-10" cy="-5" r="3" fill="#fef08a"/>
+          <circle cx="10" cy="-5" r="3" fill="#fef08a"/>
+          <path d="M-9 7 Q0 16 9 7" stroke="#fef08a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="sunflower-title">You're my sunflower 🌻</div>
+    <p class="sub-text" style="margin-top:10px;">
+      အမြဲတမ်း ကိုယ့်ဘဝရဲ့ အလင်းရောင်လေး ဖြစ်ပေးလို့ ကျေးဇူးပါ ကလေးလေး 💛
+    </p>
+  </div>
+
+<script>
+  const bgMusic = document.getElementById("bgMusic");
+  const musicBtn = document.getElementById("musicBtn");
+  let isPlaying = false;
+
+  function toggleMusic() {
+    if (isPlaying) {
+      bgMusic.pause();
+      musicBtn.textContent = "🔇 Music Off";
+      isPlaying = false;
+    } else {
+      bgMusic.play().then(() => {
+        musicBtn.textContent = "🎵 Music On";
+        isPlaying = true;
+      }).catch(() => {
+        alert("song.mp3 ဖိုင်ကို HTML ဖိုင်နဲ့ တစ်နေရာတည်း ထည့်ပေးပါ။");
+      });
+    }
+  }
+
+  function autoStartMusic() {
+    if (!isPlaying) {
+      bgMusic.play().then(() => {
+        musicBtn.textContent = "🎵 Music On";
+        isPlaying = true;
+      }).catch(() => {});
+    }
+  }
+
+  function showPage(id) {
+    document.querySelectorAll(".card").forEach(c => c.classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+  }
+
+  // Page 1 -> Page 2
+  function goToLock() {
+    autoStartMusic();
+    showPage("page2");
+  }
+
+  // Page 2: Check Password (29.10.2023)
+  function checkPassword() {
+    autoStartMusic();
+    const val = document.getElementById("passInput").value.trim();
+    const sadBox = document.getElementById("sadBox");
+
+    if (val === "29.10.2023") {
+      sadBox.classList.add("hidden");
+      startStorySlides();
+    } else {
+      sadBox.classList.remove("hidden");
+      // Re-trigger shake animation
+      sadBox.style.animation = "none";
+      void sadBox.offsetWidth;
+      sadBox.style.animation = "shake 0.4s ease";
+    }
+  }
+
+  // Page 3: 4 Story Slides
+  const stories = [
+    "အမြဲ နားလည်သည်းခံပေးပြီး လက်မလွှတ်ပဲချစ်ပေးလို့ ကျေးဇူးတင်ပါတယ် 💖",
+    "အရမ်းမြတ်နိုးရတာမို့ ပိုင်ဆိုင်နိုင်အောင် ကြိုးစားပါ့မယ် 💐",
+    "ကလေးတစ်ယောက်လို ပြုံးပျော်နေပြီး အလှပဆုံးပွင့်လန်းနေပေးပါ 🌸",
+    "ကိုယ် ကလေး ဆီကို အရောက်လှမ်းခဲ့ပါ့မယ် 🌅"
+  ];
+
+  function startStorySlides() {
+    showPage("page3");
+    let current = 0;
+    const duration = 5500; // 5.5 seconds per scene so animations complete smoothly
+
+    function renderSlide(index) {
+      document.getElementById("storyLine").textContent = stories[index];
+      document.getElementById("stepIndicator").textContent = (index + 1) + " / 4";
+
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById("scene" + i).classList.add("hidden");
+      }
+      document.getElementById("scene" + (index + 1)).classList.remove("hidden");
+
+      // Progress bar animation
+      const fill = document.getElementById("timerFill");
+      fill.style.transition = "none";
+      fill.style.width = "0%";
+      void fill.offsetWidth;
+      fill.style.transition = `width ${duration}ms linear`;
+      fill.style.width = "100%";
+    }
+
+    renderSlide(0);
+
+    const slideInterval = setInterval(() => {
+      current++;
+      if (current < 4) {
+        renderSlide(current);
+      } else {
+        clearInterval(slideInterval);
+        showPage("page4");
+        spawnSunflowers();
+      }
+    }, duration);
+  }
+
+  // Final Page Floating Sunflowers & Hearts
+  function spawnSunflowers() {
+    const items = ["🌻", "💛", "✨", "🌼", "💖"];
+    for (let i = 0; i < 30; i++) {
+      setTimeout(() => {
+        const el = document.createElement("div");
+        el.className = "floating";
+        el.textContent = items[Math.floor(Math.random() * items.length)];
+        el.style.left = Math.random() * 94 + "vw";
+        el.style.fontSize = (20 + Math.random() * 18) + "px";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4200);
+      }, i * 130);
+    }
+  }
+</script>
+</body>
+</html>
